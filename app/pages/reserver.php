@@ -1,0 +1,4 @@
+<section class="ouverture large"><h1>Réservez <em>votre conseil</em></h1><p class="chapo">Un regard professionnel sur votre pièce, et des recommandations que vous pouvez appliquer.</p></section>
+<section class="large resa">
+<div class="resa-info"><img class="resa-photo" src="<?= img('photos/sourire.webp') ?>" alt="Femme souriante tenant un cadre en bois"><h2>Avant le rendez-vous</h2><ol><li><strong>Prenez 3 photos</strong> de la pièce, de jour, depuis des angles différents.</li><li><strong>Notez les mesures</strong> utiles : longueur, largeur, hauteur.</li><li><strong>Dites ce que vous gardez</strong> et ce qui vous dérange.</li></ol><p><strong><?= config('prix_conseil') ? e(config('prix_conseil')) : 'Le tarif vous est confirmé avant le rendez-vous.' ?></strong></p><p>Vous avez déjà un projet précis ? <a class="lien" href="/projet">Démarrer mon projet</a></p></div>
+<?php require __DIR__ . '/../creneau.php' ?></section>

@@ -1,0 +1,4 @@
+config.local.php
+stockage/*
+!stockage/.gitkeep
+.DS_Store

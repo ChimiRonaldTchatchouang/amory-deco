@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "un-salon-qui-respire",
+    "titre": "Un salon qui respire",
+    "espace": "Salon",
+    "image": "salon.jpg",
+    "alt": "Fauteuil vert et grande plante dans un salon clair",
+    "exemple": true
+  },
+  {
+    "slug": "reveil-doux",
+    "titre": "Réveil doux",
+    "espace": "Chambre",
+    "image": "chambre.jpg",
+    "alt": "Chambre claire avec couvre-lit vert",
+    "exemple": true
+  },
+  {
+    "slug": "diner-au-vert",
+    "titre": "Dîner au vert",
+    "espace": "Salle à manger",
+    "image": "repas.jpg",
+    "alt": "Table ronde devant un mur vert olive",
+    "exemple": true
+  },
+  {
+    "slug": "tout-a-portee",
+    "titre": "Tout à portée",
+    "espace": "Cuisine",
+    "image": "cuisine.jpg",
+    "alt": "Cuisine aux meubles verts et étagères en bois",
+    "exemple": true
+  },
+  {
+    "slug": "la-tete-claire",
+    "titre": "La tête claire",
+    "espace": "Bureau",
+    "image": "bureau.jpg",
+    "alt": "Bureau en bois avec étagères et plante",
+    "exemple": true
+  },
+  {
+    "slug": "le-coin-lampe",
+    "titre": "Le coin lampe",
+    "espace": "Salon",
+    "image": "detail.jpg",
+    "alt": "Console en bois avec lampe et vase noir",
+    "exemple": true
+  }
+]
