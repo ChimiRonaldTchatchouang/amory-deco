@@ -48,7 +48,7 @@ $actif = $page['parent'] ?? $chemin;
     <?php foreach ($reseaux as $n => $u): ?><a href="<?= e($u) ?>" rel="noopener"><?= $n ?></a><?php endforeach ?></div>
   </div>
   <img class="pied-logo" src="<?= img('mot-clair.png') ?>" alt="" width="1452" height="393" loading="lazy">
-  <?php if (config('images_exemple')): ?><p class="large pied-note">Images d’ambiance créées en 3D, sans lien avec un chantier réel.</p><?php endif ?>
+  <?php if (config('images_exemple')): ?><p class="large pied-note">Images d’inspiration et photos d’illustration (dont Freepik). Les personnes photographiées ne sont ni Cindy ni des clients.</p><?php endif ?>
 </footer>
 <a class="wa" href="<?= e(whatsapp()) ?>" aria-label="Écrire à Maison Harmony sur WhatsApp"><?= logoWhatsapp() ?><span>WhatsApp</span></a>
 <div class="accord-chat" role="region" aria-label="Services tiers" hidden><p>Le chat et l’agenda sont fournis par des services extérieurs qui déposent des cookies. Les activer ?</p><div><button type="button" class="chip" data-accord="oui">Activer</button><button type="button" class="chip" data-accord="non">Non merci</button></div></div>

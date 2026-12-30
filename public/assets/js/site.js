@@ -59,7 +59,7 @@
   // Apparition des blocs
   if ('IntersectionObserver' in window && !calme.matches) {
     const oeil = new IntersectionObserver((v) => v.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('est-la'); oeil.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.entete,.tour>*,.ambiance>*,.formule,.matieres figure,.portrait,.bulle,.liste article,.grille a,.trois>div,.fil li,.porte').forEach((b) => {
+    $$('.entete,.voir>*,.ambiance>*,.famille-bulle,.services article,.ruban a,.tuile,.exemple>*,.vedette-haut,.formule,.matieres figure,.portrait,.bulle,.liste article,.grille a,.trois>div,.fil li,.porte').forEach((b) => {
       if (b.getBoundingClientRect().top < innerHeight) return;
       b.classList.add('vient'); b.style.setProperty('--d', [...b.parentNode.children].indexOf(b) % 3); oeil.observe(b);
     });
@@ -74,19 +74,6 @@
       a.addEventListener('click', (e) => { if (!a.classList.contains('est-ouvert')) { e.preventDefault(); e.stopImmediatePropagation(); ouvrir(a); } });
       a.addEventListener('pointerdown', () => { if (!a.classList.contains('est-ouvert')) setTimeout(() => ouvrir(a), 0); });
     });
-  });
-
-  // Fauteuil : 24 vues chargées à l'approche
-  $$('[data-tour]').forEach((t) => {
-    const im = $('img', t), base = im.src.replace(/00\.webp$/, ''), N = 24;
-    let n = 0, x0 = null, d0 = 0, vues = [];
-    const voir = (k) => { n = (k % N + N) % N; if (vues[n]) im.src = vues[n].src; };
-    new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); vues = Array.from({ length: N }, (_, k) => Object.assign(new Image(), { src: `${base}${String(k).padStart(2, '0')}.webp` })); } }, { rootMargin: '500px' }).observe(t);
-    t.addEventListener('pointerdown', (e) => { x0 = e.clientX; d0 = n; t.setPointerCapture(e.pointerId); t.classList.add('a-tourne'); });
-    t.addEventListener('pointermove', (e) => { if (x0 !== null) voir(d0 + Math.round((e.clientX - x0) / (t.clientWidth / 26))); });
-    ['pointerup', 'pointercancel'].forEach((k) => t.addEventListener(k, () => { x0 = null; }));
-    t.addEventListener('keydown', (e) => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) { e.preventDefault(); t.classList.add('a-tourne'); voir(n + s); } });
-    addEventListener('scroll', () => { if (t.classList.contains('a-tourne') || calme.matches) return; const r = t.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) voir(Math.round((innerHeight - r.top) / 90)); }, { passive: true });
   });
 
   // Couleur du mur
@@ -108,6 +95,43 @@
   })));
   $$('[data-compare]').forEach((c) => $('input', c).addEventListener('input', (e) => c.style.setProperty('--p', e.target.value + '%')));
 
+  const versWhatsapp = (m) => `https://wa.me/${document.body.dataset.whatsapp || ''}?text=${encodeURIComponent(m)}`;
+
+  // Galerie : image agrandie
+  $$('.loupe').forEach((d) => {
+    const toutes = $$('[data-agrandir]'); let n = 0;
+    const vues = () => toutes.filter((x) => !x.hidden);
+    const voir = (k) => { const v = vues(); n = (k + v.length) % v.length; const i = $('img', v[n]); $('img', d).src = i.src; $('img', d).alt = i.alt; $('p', d).textContent = v[n].dataset.agrandir; };
+    toutes.forEach((x) => x.addEventListener('click', () => { voir(vues().indexOf(x)); d.showModal(); }));
+    $('[data-prec]', d).addEventListener('click', () => voir(n - 1)); $('[data-suiv]', d).addEventListener('click', () => voir(n + 1));
+    d.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') voir(n - 1); if (e.key === 'ArrowRight') voir(n + 1); });
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-fermer]')) d.close(); });
+    $('[data-ambiance-choisie]', d).addEventListener('click', () => { const z = $('[name=projet]'), m = 'Ambiance choisie dans la galerie : ' + $('p', d).textContent; try { sessionStorage.setItem('mh.ambiance', m); } catch {} if (z) z.value = m; d.close(); });
+  });
+
+  // Sommaire des services
+  $$('[data-vers]').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.vers).scrollIntoView({ behavior: calme.matches ? 'auto' : 'smooth', block: 'start' })));
+
+  // Créneau de conseil demandé sur WhatsApp, tant que Calendly n'est pas relié
+  $$('[data-creneau]').forEach((f) => {
+    const zone = $('[data-jours]', f), err = $('.erreur', f), lien = $('[data-envoyer]', f), d = new Date(); let jour = '';
+    for (let k = 0; k < 10;) {
+      d.setDate(d.getDate() + 1); if (!d.getDay() || (d.getDate() === 1 && !d.getMonth())) continue; k++;
+      const b = document.createElement('button'), long = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+      b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', long);
+      [d.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', ''), d.getDate(), d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '')].forEach((t, i) => { const s = document.createElement(i === 1 ? 'strong' : 'span'); s.textContent = t; b.append(s); });
+      b.addEventListener('click', () => { jour = long; $$('button', zone).forEach((x) => x.setAttribute('aria-pressed', x === b)); err.hidden = true; });
+      zone.append(b);
+    }
+    f.addEventListener('submit', (e) => { e.preventDefault(); lien.click(); });
+    f.addEventListener('input', () => { err.hidden = true; });
+    lien.addEventListener('click', (e) => {
+      const m = f.elements.moment.value, p = f.elements.prenom.value.trim(), dit = !jour ? 'Choisissez un jour.' : !m ? 'Choisissez un moment de la journée.' : !p ? 'Indiquez votre prénom.' : '';
+      err.textContent = dit; err.hidden = !dit; if (dit) return e.preventDefault();
+      lien.href = versWhatsapp(`Bonjour Maison Harmony, je suis ${p}.\nJe souhaite réserver un conseil en décoration.\nJour : ${jour}\nMoment : ${m.toLowerCase()}`);
+    });
+  });
+
   // Demande de projet
   $$('[data-demande]').forEach((f) => {
     const etapes = $$('fieldset', f), err = $('.erreur', f), retour = $('[data-retour]', f), suite = $('[data-continuer]', f), wa = $('[data-par-whatsapp]', f), envoi = $('[type=submit]', f);
@@ -120,7 +144,7 @@
       const fin = n === etapes.length - 1;
       retour.hidden = !n; suite.hidden = fin; wa.hidden = envoi.hidden = !fin;
       $('.progres i', f).style.width = (n + 1) * 25 + '%'; $('[data-etape-texte]', f).textContent = `Question ${n + 1} sur 4`;
-      dire(''); if (focus) { const c = $('input', etapes[n]); c && c.focus({ preventScroll: true }); if (f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: 'start' }); }
+      if (fin) recap(); dire(''); if (focus) { const c = $('input', etapes[n]); c && c.focus({ preventScroll: true }); if (f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: 'start' }); }
     };
     const manque = () => n === 0 && !val('espace') ? 'Choisissez un espace pour continuer.' : n === 1 && !val('service') ? 'Choisissez un service, ou « Je ne sais pas encore ».' : n === 2 && !val('ville') ? 'Indiquez la ville du projet.' : n === 2 && !val('budget_type') ? 'Choisissez une réponse pour le budget.' : '';
     const avancer = () => { const m = manque(); if (m) return dire(m); budget(); n++; montrer(true); };
@@ -129,7 +153,8 @@
     f.addEventListener('change', (e) => { if (e.target.name === 'budget_type') $('[data-montant]', f).hidden = e.target.value !== 'montant'; dire(''); });
     f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && n < 3) { e.preventDefault(); avancer(); } });
     const message = () => { budget(); return [`Bonjour Maison Harmony${val('prenom') ? ', je suis ' + val('prenom') : ''}.`, `Espace : ${val('espace')}`, `Service : ${val('service')}`, `Ville : ${val('ville')}`, `Budget : ${val('budget')}`, val('projet') && `Projet : ${val('projet')}`].filter(Boolean).join('\n'); };
-    wa.addEventListener('click', () => { const num = document.body.dataset.whatsapp; if (!num) return dire('Le numéro WhatsApp sera ajouté avant la mise en ligne.'); location.href = `https://wa.me/${num}?text=${encodeURIComponent(message())}`; });
+    const recap = () => { budget(); $('[data-recap]', f).replaceChildren(...[['Espace', 'espace'], ['Service', 'service'], ['Ville', 'ville'], ['Budget', 'budget']].map(([t, k]) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = t; b.textContent = val(k); d.append(a, b); return d; })); };
+    wa.addEventListener('click', (e) => { if (!val('prenom')) { e.preventDefault(); dire('Indiquez votre prénom.'); return f.elements.prenom.focus(); } dire(''); wa.href = versWhatsapp(message()); });
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); budget(); envoi.disabled = true;
       try {
@@ -141,6 +166,7 @@
     const p = new URLSearchParams(location.search);
     const s = p.get('service') && $(`[data-cle="${CSS.escape(p.get('service'))}"]`, f), esp = p.get('espace') && $$('[name=espace]', f).find((x) => x.value === p.get('espace'));
     if (s) s.checked = true; if (esp) esp.checked = true;
+    try { const m = sessionStorage.getItem('mh.ambiance'); if (m) { f.elements.projet.value = m; sessionStorage.removeItem('mh.ambiance'); } } catch {}
     montrer(false);
   });
 

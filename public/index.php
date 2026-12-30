@@ -13,6 +13,8 @@ if ($chemin === 'envoyer' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     exit;
 }
 
+if ($chemin === 'prestations') { header('Location: /services', true, 301); exit; }
+
 $pages = require __DIR__ . '/../app/plan.php';
 if ($chemin === 'sitemap.xml') {
     header('Content-Type: application/xml; charset=utf-8');
