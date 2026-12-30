@@ -4,7 +4,7 @@
 <section class="large vedette" id="s-conseil">
   <div class="vedette-haut"><div class="pile"><h2><?= str_replace('Conseil', '<em>Conseil</em>', $conseil['titre']) ?></h2><p class="chapo"><?= $conseil['texte'] ?></p><p><?= $conseil['pour'] ?></p><p class="obtenu"><?= $conseil['resultat'] ?></p><p><strong><?= config('prix_conseil') ? e(config('prix_conseil')) : 'Le tarif vous est confirmé avant le rendez-vous.' ?></strong></p></div>
   <img src="<?= img($conseil['image']) ?>" alt="<?= $conseil['alt'] ?>"></div>
-  <?php require __DIR__ . '/../agenda.php' ?>
+  <?php require __DIR__ . '/../creneau.php' ?>
 </section>
 <section class="section"><div class="large entete"><h2>Pour un projet <em>plus complet</em></h2><p>Choisissez un service, répondez à quatre questions, et envoyez le récapitulatif sur WhatsApp.</p></div>
 <div class="large services"><?php foreach ($liste as $p): ?><article id="s-<?= $p['id'] ?>"><div class="service-photo"><img src="<?= img($p['image']) ?>" alt="<?= $p['alt'] ?>" loading="lazy"></div><div class="pile"><?= icone($p['icone']) ?><h3><?= $p['titre'] ?></h3><p class="chapo"><?= $p['texte'] ?></p><p class="pour"><?= $p['pour'] ?></p><p class="obtenu"><?= $p['resultat'] ?></p><?= bouton('/projet?service=' . $p['id'], 'Demander ce service') ?></div></article><?php endforeach ?></div></section>

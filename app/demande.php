@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 date_default_timezone_set('Africa/Douala');
-// Réception du formulaire « Démarrer mon projet ». Enregistre la demande, puis prévient par e-mail.
+// Réception d'une réservation de conseil ou d'une demande de projet. Enregistre la demande, puis prévient par e-mail.
 
 function traiterDemande(array $p): array
 {
@@ -9,6 +9,8 @@ function traiterDemande(array $p): array
     $d = [
         'espace'  => $court('espace', 60),
         'service' => $court('service', 80),
+        'jour'    => $court('jour', 60),
+        'moment'  => $court('moment', 30),
         'ville'   => $court('ville', 80),
         'budget'  => $court('budget', 60),
         'prenom'  => $court('prenom', 60),
@@ -17,7 +19,8 @@ function traiterDemande(array $p): array
     ];
     if (($p['site_web'] ?? '') !== '') return ['ok' => true];           // piège à robots
 
-    $noms = ['espace' => 'l’espace', 'service' => 'le service', 'ville' => 'la ville', 'budget' => 'le budget', 'prenom' => 'votre prénom', 'contact' => 'votre téléphone ou votre email'];
+    $conseil = $d['jour'] !== '';
+    $noms = $conseil ? ['moment' => 'le moment', 'ville' => 'la ville', 'prenom' => 'votre prénom', 'contact' => 'votre téléphone'] : ['espace' => 'l’espace', 'service' => 'le service', 'ville' => 'la ville', 'budget' => 'le budget', 'prenom' => 'votre prénom', 'contact' => 'votre téléphone ou votre email'];
     foreach ($noms as $k => $nom) {
         if ($d[$k] === '') return ['ok' => false, 'champ' => $k, 'message' => "Il manque $nom."];
     }
@@ -38,15 +41,15 @@ function traiterDemande(array $p): array
     @file_put_contents($f, implode("\n", $essais));
 
     $d = ['date' => date('c')] + $d;
-    $enregistre = @file_put_contents("$dossier/demandes.jsonl", json_encode($d, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX) !== false;
+    $enregistre = @file_put_contents("$dossier/demandes.jsonl", json_encode(array_filter($d), JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX) !== false;
 
     $envoye = false;
     if (config('email') && config('expediteur')) {
         $texte = '';
-        foreach ($d as $k => $v) $texte .= ucfirst($k) . " : $v\n";
+        foreach (array_filter($d) as $k => $v) $texte .= ucfirst($k) . " : $v\n";
         $entetes = ['From' => 'Maison Harmony <' . config('expediteur') . '>', 'Content-Type' => 'text/plain; charset=UTF-8'];
         if (filter_var($d['contact'], FILTER_VALIDATE_EMAIL)) $entetes['Reply-To'] = $d['contact'];
-        $sujet = '=?UTF-8?B?' . base64_encode("Nouveau projet : {$d['espace']}, {$d['ville']}") . '?=';
+        $sujet = '=?UTF-8?B?' . base64_encode($conseil ? "Conseil à confirmer : {$d['jour']}, {$d['prenom']}" : "Nouveau projet : {$d['espace']}, {$d['ville']}") . '?=';
         $envoye = @mail((string) config('email'), $sujet, $texte, $entetes);
     }
     if (!$enregistre && !$envoye) return ['ok' => false, 'message' => 'L’envoi n’a pas fonctionné. Votre texte est conservé : essayez par WhatsApp.'];

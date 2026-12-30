@@ -6,7 +6,7 @@ function config(string $cle): mixed
     static $c;
     $c ??= array_merge(
         require __DIR__ . '/config.php',
-        is_file(__DIR__ . '/../config.local.php') ? require __DIR__ . '/../config.local.php' : []
+        array_filter(is_file(__DIR__ . '/../config.local.php') ? require __DIR__ . '/../config.local.php' : [], fn ($v) => $v !== '')
     );
     return $c[$cle] ?? '';
 }

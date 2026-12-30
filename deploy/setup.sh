@@ -50,7 +50,7 @@ echo "ok"
 etape "Réglages"
 if [ ! -f "$APP/config.local.php" ]; then
   umask 077
-  printf "<?php\n// Réglages propres à ce serveur. Ils passent avant app/config.php.\nreturn [\n    'url' => 'https://%s',\n    'expediteur' => 'contact@%s',\n    'email' => '',\n];\n" "$FQDN" "$DOMAINE" > "$APP/config.local.php"
+  printf "<?php\n// Réglages propres à ce serveur. Ils passent avant app/config.php.\nreturn [\n    'url' => 'https://%s',\n];\n" "$FQDN" > "$APP/config.local.php"
   umask 022
 fi
 echo "$APP/config.local.php"

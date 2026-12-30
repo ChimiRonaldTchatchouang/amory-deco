@@ -112,7 +112,15 @@
   // Sommaire des services
   $$('[data-vers]').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.vers).scrollIntoView({ behavior: calme.matches ? 'auto' : 'smooth', block: 'start' })));
 
-  // Créneau de conseil demandé sur WhatsApp, tant que Calendly n'est pas relié
+  // Fin commune : WhatsApp s'ouvre avec le message prêt, une copie est gardée sur le site
+  const terminer = (f, fini, texte, lien) => {
+    const url = versWhatsapp(texte); lien.href = url; $('[data-rouvrir]', fini).href = url;
+    if (f.action.startsWith('http')) fetch(f.action, { method: 'POST', body: new FormData(f), keepalive: true }).catch(() => {});
+    setTimeout(() => { f.hidden = true; const m = fini.closest('[data-merci]'); if (m) m.hidden = false; fini.hidden = false; fini.focus({ preventScroll: true }); fini.scrollIntoView({ block: 'center' }); }, 400);
+  };
+  const bonContact = (c) => /^\S+@\S+\.\S+$/.test(c) || c.replace(/\D/g, '').length >= 8;
+
+  // Réservation d'un conseil
   $$('[data-creneau]').forEach((f) => {
     const zone = $('[data-jours]', f), err = $('.erreur', f), lien = $('[data-envoyer]', f), d = new Date(); let jour = '';
     for (let k = 0; k < 10;) {
@@ -120,21 +128,22 @@
       const b = document.createElement('button'), long = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
       b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', long);
       [d.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', ''), d.getDate(), d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '')].forEach((t, i) => { const s = document.createElement(i === 1 ? 'strong' : 'span'); s.textContent = t; b.append(s); });
-      b.addEventListener('click', () => { jour = long; $$('button', zone).forEach((x) => x.setAttribute('aria-pressed', x === b)); err.hidden = true; });
+      b.addEventListener('click', () => { jour = long; f.elements.jour.value = long; $$('button', zone).forEach((x) => x.setAttribute('aria-pressed', x === b)); err.hidden = true; });
       zone.append(b);
     }
     f.addEventListener('submit', (e) => { e.preventDefault(); lien.click(); });
     f.addEventListener('input', () => { err.hidden = true; });
     lien.addEventListener('click', (e) => {
-      const m = f.elements.moment.value, p = f.elements.prenom.value.trim(), dit = !jour ? 'Choisissez un jour.' : !m ? 'Choisissez un moment de la journée.' : !p ? 'Indiquez votre prénom.' : '';
-      err.textContent = dit; err.hidden = !dit; if (dit) return e.preventDefault();
-      lien.href = versWhatsapp(`Bonjour Maison Harmony, je suis ${p}.\nJe souhaite réserver un conseil en décoration.\nJour : ${jour}\nMoment : ${m.toLowerCase()}`);
+      const v = (k) => f.elements[k].value.trim();
+      const [dit, champ] = !v('projet') ? ['Choisissez le sujet de votre question.'] : !jour ? ['Choisissez un jour.'] : !v('moment') ? ['Choisissez un moment de la journée.'] : !v('prenom') ? ['Indiquez votre prénom.', 'prenom'] : !bonContact(v('contact')) ? ['Vérifiez votre téléphone.', 'contact'] : !v('ville') ? ['Indiquez votre ville.', 'ville'] : [''];
+      err.textContent = dit; err.hidden = !dit; if (dit) { e.preventDefault(); if (champ) f.elements[champ].focus(); return; }
+      terminer(f, $('[data-fini]', f.parentNode), `Bonjour Cindy, je souhaite réserver un conseil en décoration.\n\n*Prénom :* ${v('prenom')}\n*Jour :* ${jour}\n*Moment :* ${v('moment').toLowerCase()}\n*Sujet :* ${v('projet').toLowerCase()}\n*Ville :* ${v('ville')}\n*Téléphone :* ${v('contact')}\n\nPouvez-vous me confirmer l’heure ?`, lien);
     });
   });
 
   // Demande de projet
   $$('[data-demande]').forEach((f) => {
-    const etapes = $$('fieldset', f), err = $('.erreur', f), retour = $('[data-retour]', f), suite = $('[data-continuer]', f), wa = $('[data-par-whatsapp]', f), envoi = $('[type=submit]', f);
+    const etapes = $$('fieldset', f), err = $('.erreur', f), retour = $('[data-retour]', f), suite = $('[data-continuer]', f), wa = $('[data-par-whatsapp]', f);
     let n = 0;
     const val = (k) => (f.elements[k]?.value || '').trim();
     const budget = () => { f.elements.budget.value = val('budget_type') === 'montant' ? (val('montant') ? val('montant') + ' FCFA environ' : 'Montant à préciser') : val('budget_type') ? 'À définir ensemble' : ''; };
@@ -142,7 +151,7 @@
     const montrer = (focus) => {
       etapes.forEach((e, k) => { e.hidden = k !== n; });
       const fin = n === etapes.length - 1;
-      retour.hidden = !n; suite.hidden = fin; wa.hidden = envoi.hidden = !fin;
+      retour.hidden = !n; suite.hidden = fin; wa.hidden = !fin;
       $('.progres i', f).style.width = (n + 1) * 25 + '%'; $('[data-etape-texte]', f).textContent = `Question ${n + 1} sur 4`;
       if (fin) recap(); dire(''); if (focus) { const c = $('input', etapes[n]); c && c.focus({ preventScroll: true }); if (f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: 'start' }); }
     };
@@ -152,17 +161,14 @@
     retour.addEventListener('click', () => { n--; montrer(true); });
     f.addEventListener('change', (e) => { if (e.target.name === 'budget_type') $('[data-montant]', f).hidden = e.target.value !== 'montant'; dire(''); });
     f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && n < 3) { e.preventDefault(); avancer(); } });
-    const message = () => { budget(); return [`Bonjour Maison Harmony${val('prenom') ? ', je suis ' + val('prenom') : ''}.`, `Espace : ${val('espace')}`, `Service : ${val('service')}`, `Ville : ${val('ville')}`, `Budget : ${val('budget')}`, val('projet') && `Projet : ${val('projet')}`].filter(Boolean).join('\n'); };
+    const message = () => { budget(); return ['Bonjour Cindy, je souhaite démarrer un projet de décoration.', '', `*Prénom :* ${val('prenom')}`, `*Espace :* ${val('espace')}`, `*Service :* ${val('service')}`, `*Ville :* ${val('ville')}`, `*Budget :* ${val('budget')}`, `*Contact :* ${val('contact')}`, val('projet') && `*Projet :* ${val('projet')}`].filter((x) => x !== false && x !== undefined).filter((x, k) => x || k === 1).join('\n'); };
     const recap = () => { budget(); $('[data-recap]', f).replaceChildren(...[['Espace', 'espace'], ['Service', 'service'], ['Ville', 'ville'], ['Budget', 'budget']].map(([t, k]) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = t; b.textContent = val(k); d.append(a, b); return d; })); };
-    wa.addEventListener('click', (e) => { if (!val('prenom')) { e.preventDefault(); dire('Indiquez votre prénom.'); return f.elements.prenom.focus(); } dire(''); wa.href = versWhatsapp(message()); });
-    f.addEventListener('submit', async (e) => {
-      e.preventDefault(); budget(); envoi.disabled = true;
-      try {
-        const r = await fetch(f.action, { method: 'POST', body: new FormData(f) }), j = await r.json();
-        if (j.ok) { f.hidden = true; const m = $('.merci'); m.hidden = false; m.focus(); m.scrollIntoView({ block: 'center' }); } else { dire(j.message); const c = f.elements[j.champ]; c?.focus?.(); }
-      } catch { dire('L’envoi n’a pas fonctionné. Votre texte est conservé : essayez par WhatsApp.'); }
-      envoi.disabled = false;
+    wa.addEventListener('click', (e) => {
+      const [dit, champ] = !val('prenom') ? ['Indiquez votre prénom.', 'prenom'] : !bonContact(val('contact')) ? ['Vérifiez votre téléphone ou votre email.', 'contact'] : !f.elements.accord.checked ? ['Votre accord est nécessaire pour vous répondre.', 'accord'] : [''];
+      dire(dit); if (dit) { e.preventDefault(); return f.elements[champ].focus(); }
+      terminer(f, $('[data-merci] [data-fini]'), message(), wa);
     });
+    f.addEventListener('submit', (e) => { e.preventDefault(); if (n === 3) wa.click(); });
     const p = new URLSearchParams(location.search);
     const s = p.get('service') && $(`[data-cle="${CSS.escape(p.get('service'))}"]`, f), esp = p.get('espace') && $$('[name=espace]', f).find((x) => x.value === p.get('espace'));
     if (s) s.checked = true; if (esp) esp.checked = true;
@@ -174,9 +180,7 @@
   const charger = (src) => { const s = document.createElement('script'); s.src = src; s.async = true; document.head.append(s); };
   const cle = document.body.dataset.smartsupp, boite = $('.accord-chat');
   const chat = () => { if (!cle) return; window._smartsupp = window._smartsupp || {}; window._smartsupp.key = cle; const f = window.smartsupp = window.smartsupp || function () { f._.push(arguments); }; f._ = f._ || []; charger('https://www.smartsuppchat.com/loader.js?'); };
-  const agenda = (a) => { const u = a.dataset.calendly; if (!u || $('iframe', a)) return; const i = document.createElement('iframe'); i.title = 'Choisir un créneau de conseil'; i.src = u + (u.includes('?') ? '&' : '?') + 'hide_gdpr_banner=1&primary_color=254907&text_color=33240f&embed_type=Inline&embed_domain=' + location.hostname; a.replaceChildren(i); };
-  $$('[data-agenda]').forEach((b) => b.addEventListener('click', () => agenda(b.closest('.agenda'))));
   const choix = memoire.lire('mh.services');
-  if (choix === 'oui') { chat(); $$('.agenda').forEach(agenda); } else if (!choix && cle) setTimeout(() => { boite.hidden = false; }, 9000);
-  $$('[data-accord]').forEach((b) => b.addEventListener('click', () => { memoire.ecrire('mh.services', b.dataset.accord); boite.hidden = true; if (b.dataset.accord === 'oui') { chat(); $$('.agenda').forEach(agenda); } }));
+  if (choix === 'oui') chat(); else if (!choix && cle) setTimeout(() => { boite.hidden = false; }, 9000);
+  $$('[data-accord]').forEach((b) => b.addEventListener('click', () => { memoire.ecrire('mh.services', b.dataset.accord); boite.hidden = true; if (b.dataset.accord === 'oui') chat(); }));
 })();

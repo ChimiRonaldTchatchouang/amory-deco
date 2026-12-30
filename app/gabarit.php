@@ -44,14 +44,15 @@ $actif = $page['parent'] ?? $chemin;
     <div><p>L’harmonie entre votre espace, votre personnalité et vos aspirations.</p></div>
     <nav aria-label="Pied de page"><?php foreach ($pages as $u => $p) if (!empty($p['menu'])): ?><a href="/<?= $u ?>"><?= $p['menu'] ?></a><?php endif ?></nav>
     <nav aria-label="Aide"><a href="/questions">Questions fréquentes</a><a href="/projet">Démarrer mon projet</a><a href="/confidentialite">Confidentialité</a></nav>
-    <div><?php foreach (['telephone', 'email', 'adresse', 'horaires'] as $c) if (config($c)): ?><p><?= e(config($c)) ?></p><?php endif ?>
+    <div><?php if (config('telephone')): ?><a href="<?= e(whatsapp()) ?>"><?= e(config('telephone')) ?></a><?php endif ?><?php if (config('email')): ?><a href="mailto:<?= e(config('email')) ?>"><?= e(config('email')) ?></a><?php endif ?>
+    <?php foreach (['adresse', 'horaires'] as $c) if (config($c)): ?><p><?= e(config($c)) ?></p><?php endif ?>
     <?php foreach ($reseaux as $n => $u): ?><a href="<?= e($u) ?>" rel="noopener"><?= $n ?></a><?php endforeach ?></div>
   </div>
   <img class="pied-logo" src="<?= img('mot-clair.png') ?>" alt="" width="1452" height="393" loading="lazy">
-  <?php if (config('images_exemple')): ?><p class="large pied-note">Images d’inspiration et photos d’illustration (dont Freepik). Les personnes photographiées ne sont ni Cindy ni des clients.</p><?php endif ?>
+  <p class="large pied-note">© <?= date('Y') ?> Maison Harmony by Cindy 2k. Tous droits réservés.</p>
 </footer>
 <a class="wa" href="<?= e(whatsapp()) ?>" aria-label="Écrire à Maison Harmony sur WhatsApp"><?= logoWhatsapp() ?><span>WhatsApp</span></a>
-<div class="accord-chat" role="region" aria-label="Services tiers" hidden><p>Le chat et l’agenda sont fournis par des services extérieurs qui déposent des cookies. Les activer ?</p><div><button type="button" class="chip" data-accord="oui">Activer</button><button type="button" class="chip" data-accord="non">Non merci</button></div></div>
+<div class="accord-chat" role="region" aria-label="Services tiers" hidden><p>Le chat est fourni par un service extérieur qui dépose des cookies. L’activer ?</p><div><button type="button" class="chip" data-accord="oui">Activer</button><button type="button" class="chip" data-accord="non">Non merci</button></div></div>
 <script src="<?= version('js/site.js') ?>" defer></script>
 </body>
 </html>
