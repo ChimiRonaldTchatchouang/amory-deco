@@ -1,0 +1,38 @@
+[
+  {
+    "icone": "conseil",
+    "titre": "Conseil en décoration",
+    "texte": "Un regard professionnel et ponctuel sur votre espace : couleurs, agencement, mobilier, éclairage, textiles et accessoires.",
+    "resultat": "Vous repartez avec des recommandations adaptées"
+  },
+  {
+    "icone": "concept",
+    "titre": "Conception de projet décoratif",
+    "texte": "Un concept personnalisé : planche d’ambiance, palette de couleurs, propositions de matériaux, de mobilier et d’éclairage.",
+    "resultat": "Vous visualisez le projet avant sa réalisation"
+  },
+  {
+    "icone": "plan",
+    "titre": "Aménagement et optimisation",
+    "texte": "Étude des volumes, de l’implantation du mobilier, des zones et de la circulation.",
+    "resultat": "Des plans et des visuels, selon le projet"
+  },
+  {
+    "icone": "mat",
+    "titre": "Matériaux, mobilier et équipements",
+    "texte": "Recherche de revêtements, peintures, tissus, rideaux, luminaires, meubles et accessoires.",
+    "resultat": "Des planches avec références et budget"
+  },
+  {
+    "icone": "relook",
+    "titre": "Relooking d’intérieur",
+    "texte": "Mettre en valeur l’existant sans forcément rénover : réorganiser, harmoniser les couleurs, renouveler quelques pièces.",
+    "resultat": "Une nouvelle ambiance, avec ce que vous gardez"
+  },
+  {
+    "icone": "suivi",
+    "titre": "Réalisation et suivi",
+    "texte": "Coordination des prestataires dans le périmètre convenu, suivi des choix décoratifs et contrôle de leur conformité.",
+    "resultat": "Une réception des prestations avec vous"
+  }
+]

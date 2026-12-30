@@ -1,0 +1,5 @@
+<?php $projets = contenu('realisations'); $types = array_values(array_unique(array_column($projets, 'espace'))); ?>
+<section class="ouverture large"><h1>Entrez, faites le tour</h1><p class="chapo">Chaque personne, chaque lieu et chaque histoire méritent une réponse singulière.</p></section>
+<section class="large galerie" data-galerie>
+<div class="filtres" role="group" aria-label="Filtrer par espace"><button type="button" class="chip" aria-pressed="true" data-type="">Tout</button><?php foreach ($types as $t): ?><button type="button" class="chip" aria-pressed="false" data-type="<?= $t ?>"><?= $t ?></button><?php endforeach ?></div>
+<div class="grille"><?php foreach ($projets as $p): ?><a href="/realisations/un-salon-qui-respire" data-espace="<?= $p['espace'] ?>"><span class="vue"><img src="<?= img($p['image']) ?>" alt="<?= $p['alt'] ?>" loading="lazy"><i class="rond plein"><?= fleche() ?></i></span><span class="legende"><strong><?= $p['titre'] ?></strong><span><?= $p['espace'] . ($p['exemple'] ? ', exemple' : '') ?></span></span></a><?php endforeach ?></div></section>

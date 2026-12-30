@@ -1,0 +1,82 @@
+[
+  {
+    "theme": "Avant de commencer",
+    "questions": [
+      {
+        "q": "Dois-je avoir une idée précise avant de vous contacter ?",
+        "r": "Non. Vous pouvez simplement nous présenter vos envies, vos difficultés ou les changements souhaités. Nous vous aidons à clarifier vos besoins et à construire un projet cohérent."
+      },
+      {
+        "q": "Quels types de projets prenez-vous en charge ?",
+        "r": "La décoration, l’aménagement et le relooking des espaces résidentiels et professionnels : maisons, appartements, chambres, bureaux, boutiques, restaurants et espaces d’accueil."
+      },
+      {
+        "q": "Puis-je faire appel à vous pour une seule pièce ?",
+        "r": "Absolument. Nous pouvons intervenir sur une seule pièce comme sur un projet d’aménagement global."
+      },
+      {
+        "q": "Comment se déroule le premier rendez-vous ?",
+        "r": "Il permet de découvrir votre projet, de comprendre vos attentes, de recueillir les informations essentielles et de déterminer la prestation la plus adaptée."
+      },
+      {
+        "q": "Comment démarrer mon projet ?",
+        "r": "Contactez-nous par WhatsApp ou avec le formulaire de demande de projet. Nous organiserons un premier échange pour vous orienter vers la bonne prestation."
+      }
+    ]
+  },
+  {
+    "theme": "Budget et délais",
+    "questions": [
+      {
+        "q": "Quel budget faut-il prévoir ?",
+        "r": "Il dépend de la nature du projet, de la superficie, du niveau d’intervention et des prestations souhaitées. Un devis personnalisé est établi après analyse de votre demande."
+      },
+      {
+        "q": "Avez-vous des solutions pour les petits budgets ?",
+        "r": "Oui. Nous cherchons à optimiser les ressources disponibles en tenant compte de vos priorités, de votre budget et des éléments que vous souhaitez conserver."
+      },
+      {
+        "q": "Combien de temps faut-il pour réaliser un projet ?",
+        "r": "La durée varie selon la complexité, les prestations retenues, la disponibilité des produits et le calendrier des intervenants. Un planning prévisionnel est proposé après étude."
+      }
+    ]
+  },
+  {
+    "theme": "Les prestations",
+    "questions": [
+      {
+        "q": "Puis-je demander uniquement des conseils ?",
+        "r": "Oui. Une consultation ponctuelle vous donne des recommandations sur les couleurs, les matériaux, le mobilier, l’éclairage ou l’organisation de votre intérieur."
+      },
+      {
+        "q": "Proposez-vous des projets sans réalisation des travaux ?",
+        "r": "Oui. Nous concevons votre projet et vous remettons un dossier complet, que vous faites réaliser par les artisans de votre choix."
+      },
+      {
+        "q": "Pouvez-vous m’accompagner jusqu’à la finalisation ?",
+        "r": "Oui. Selon la formule retenue, de l’analyse initiale à la conception, à la sélection des matériaux et du mobilier, à la coordination des interventions et à la mise en place finale."
+      },
+      {
+        "q": "Travaillez-vous dans un style particulier ?",
+        "r": "Non. Nous adaptons les propositions à votre personnalité, vos goûts, vos besoins et à l’identité de votre espace."
+      },
+      {
+        "q": "Puis-je bénéficier de vos services à distance ?",
+        "r": "Certaines prestations de conseil et de conception peuvent se faire à distance, à partir de photos, de vidéos, de plans et de dimensions précises. Les modalités dépendent du projet."
+      }
+    ]
+  },
+  {
+    "theme": "Meubles et artisans",
+    "questions": [
+      {
+        "q": "Puis-je conserver certains de mes meubles ?",
+        "r": "Bien sûr. Nous étudions les éléments que vous souhaitez conserver et cherchons à les intégrer harmonieusement dans la nouvelle proposition."
+      },
+      {
+        "q": "Travaillez-vous avec des artisans et fournisseurs au Cameroun ?",
+        "r": "Nous pouvons rechercher et sélectionner des fournisseurs et des artisans adaptés au projet, en tenant compte des disponibilités, de la qualité, des références et du budget."
+      }
+    ]
+  }
+]

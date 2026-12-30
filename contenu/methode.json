@@ -1,0 +1,32 @@
+[
+  {
+    "titre": "Écoute et découverte",
+    "texte": "Vos attentes, vos goûts, votre mode de vie, vos contraintes, vos habitudes et votre budget. Un questionnaire et un premier entretien suffisent pour cerner le besoin.",
+    "resultat": "Un premier échange"
+  },
+  {
+    "titre": "Visite et diagnostic",
+    "texte": "Lorsque la mission le nécessite, nous venons sur place : mesures, volumes, lumière, contraintes techniques, circulation.",
+    "resultat": "Un cahier des charges et des priorités"
+  },
+  {
+    "titre": "Conseil et conception",
+    "texte": "Ambiances, couleurs, matières, textures, volumes et fonctions : nous donnons une direction adaptée à votre univers.",
+    "resultat": "Les premières propositions d’aménagement"
+  },
+  {
+    "titre": "Présentation et validation",
+    "texte": "Vous découvrez les planches et les plans. Vos observations sont recueillies et les ajustements convenus sont intégrés avant validation.",
+    "resultat": "Planches d’ambiance, de couleurs, de matériaux et de mobilier"
+  },
+  {
+    "titre": "Budget et organisation",
+    "texte": "Nous préparons le budget prévisionnel, les références et les quantités. Vous réalisez avec vos prestataires, ou vous nous confiez la suite.",
+    "resultat": "Un budget prévisionnel et des références"
+  },
+  {
+    "titre": "Suivi, installation et réception",
+    "texte": "En mission complète, nous suivons les interventions prévues au contrat, installons les éléments décoratifs et harmonisons l’ensemble.",
+    "resultat": "Un espace installé et réceptionné"
+  }
+]

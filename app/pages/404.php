@@ -1,0 +1,1 @@
+<section class="ouverture large"><h1>Cette pièce n’existe pas encore</h1><p class="chapo">La page a changé de place ou n’a jamais été construite.</p></section><section class="large" style="padding-bottom:96px"><?= bouton("/", "Revenir à l’accueil") ?></section>

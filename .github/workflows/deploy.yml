@@ -1,0 +1,40 @@
+name: Déploiement
+# main → branche deploy-staging (automatique). Production : Actions > Déploiement > Run workflow, cible « production ».
+# Le serveur o2switch récupère la branche seul, chaque minute (deploy/pull.sh).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      cible:
+        description: Environnement
+        type: choice
+        options: [staging, production]
+        default: staging
+permissions:
+  contents: write
+concurrency:
+  group: deploy-${{ inputs.cible || 'staging' }}
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    env:
+      BRANCHE: deploy-${{ inputs.cible || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring
+      - name: Vérifier
+        run: bash deploy/verifier.sh
+      - name: Pousser la branche prête à servir
+        run: |
+          rm -rf .git
+          echo "${GITHUB_SHA::7}" > REVISION
+          git init -q -b "$BRANCHE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Version ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:$BRANCHE"

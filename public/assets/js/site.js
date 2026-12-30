@@ -1,0 +1,156 @@
+'use strict';
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const memoire = { lire(k) { try { return localStorage.getItem(k); } catch { return null; } }, ecrire(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+  // En-tête : se cache en descendant, revient en remontant
+  const tete = $('.tete'), burger = $('.burger');
+  let y0 = 0;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    tete.classList.toggle('est-descendue', y > 40);
+    document.body.classList.toggle('apres-hero', y > innerHeight * .6);
+    if (Math.abs(y - y0) > 6) { tete.classList.toggle('est-cachee', y > y0 && y > 420 && !tete.contains(document.activeElement)); y0 = y; }
+  }, { passive: true });
+  const menu = (o) => { document.body.classList.toggle('menu-ouvert', o); burger.setAttribute('aria-expanded', o); };
+  burger.addEventListener('click', () => menu(!document.body.classList.contains('menu-ouvert')));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
+  $$('.pilule a').forEach((a) => a.addEventListener('click', () => menu(false)));
+
+  // Hero : trois scènes, profondeur à la souris
+  $$('[data-hero]').forEach((h) => {
+    const scenes = $$('[data-scene]', h), cartes = $$('[data-carte]', h), jauge = $('.jauge i', h);
+    let i = 0, minuterie;
+    const aller = (n) => {
+      i = (n + scenes.length) % scenes.length;
+      scenes.forEach((s, k) => { s.classList.toggle('est-active', k === i); s.setAttribute('aria-hidden', k !== i); });
+      cartes.forEach((c, k) => { c.hidden = k !== i; });
+      jauge.style.transform = `translateX(${i * 100}%)`;
+    };
+    const stop = () => clearInterval(minuterie);
+    const jouer = () => { stop(); if (!calme.matches) minuterie = setInterval(() => { if (!document.hidden && scrollY < innerHeight * .7) aller(i + 1); }, 6500); };
+    $('[data-suiv]', h).addEventListener('click', () => { stop(); aller(i + 1); });
+    $('[data-prec]', h).addEventListener('click', () => { stop(); aller(i - 1); });
+    h.addEventListener('focusin', stop);
+    calme.addEventListener('change', jouer);
+    let x0 = null;
+    h.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    h.addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) { stop(); aller(i + (d < 0 ? 1 : -1)); } }, { passive: true });
+    if (matchMedia('(hover: hover)').matches) h.addEventListener('pointermove', (e) => {
+      if (calme.matches) return;
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      $$('[data-profondeur]', scenes[i]).forEach((o) => { const p = +o.dataset.profondeur; o.style.setProperty('--x', x * p * 2 + 'px'); o.style.setProperty('--y', y * p + 'px'); });
+    });
+    scenes[0].classList.remove('est-active');
+    requestAnimationFrame(() => requestAnimationFrame(() => aller(0)));
+    jouer();
+  });
+
+  // Phrase qui s'éclaire à la lecture
+  const lectures = $$('[data-lecture]').map((p) => { p.innerHTML = p.textContent.trim().split(/\s+/).map((m) => `<span>${m}</span>`).join(' '); return { p, mots: $$('span', p) }; });
+  const lire = () => lectures.forEach(({ p, mots }) => {
+    const r = p.getBoundingClientRect(); if (!r.height) return;
+    const f = calme.matches ? 1 : (innerHeight * .88 - r.top) / (r.height + innerHeight * .3);
+    mots.forEach((m, k) => m.style.setProperty('--o', Math.min(1, Math.max(.22, (f * mots.length - k) / 3))));
+  });
+  if (lectures.length) { addEventListener('scroll', lire, { passive: true }); addEventListener('resize', lire); lire(); }
+
+  // Apparition des blocs
+  if ('IntersectionObserver' in window && !calme.matches) {
+    const oeil = new IntersectionObserver((v) => v.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('est-la'); oeil.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.entete,.tour>*,.ambiance>*,.formule,.matieres figure,.portrait,.bulle,.liste article,.grille a,.trois>div,.fil li,.porte').forEach((b) => {
+      if (b.getBoundingClientRect().top < innerHeight) return;
+      b.classList.add('vient'); b.style.setProperty('--d', [...b.parentNode.children].indexOf(b) % 3); oeil.observe(b);
+    });
+  }
+
+  // Volets
+  $$('[data-volets]').forEach((v) => {
+    const l = $$('.volet', v), ouvrir = (a) => l.forEach((x) => x.classList.toggle('est-ouvert', x === a));
+    l.forEach((a) => {
+      a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') ouvrir(a); });
+      a.addEventListener('focus', () => ouvrir(a));
+      a.addEventListener('click', (e) => { if (!a.classList.contains('est-ouvert')) { e.preventDefault(); e.stopImmediatePropagation(); ouvrir(a); } });
+      a.addEventListener('pointerdown', () => { if (!a.classList.contains('est-ouvert')) setTimeout(() => ouvrir(a), 0); });
+    });
+  });
+
+  // Fauteuil : 24 vues chargées à l'approche
+  $$('[data-tour]').forEach((t) => {
+    const im = $('img', t), base = im.src.replace(/00\.webp$/, ''), N = 24;
+    let n = 0, x0 = null, d0 = 0, vues = [];
+    const voir = (k) => { n = (k % N + N) % N; if (vues[n]) im.src = vues[n].src; };
+    new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); vues = Array.from({ length: N }, (_, k) => Object.assign(new Image(), { src: `${base}${String(k).padStart(2, '0')}.webp` })); } }, { rootMargin: '500px' }).observe(t);
+    t.addEventListener('pointerdown', (e) => { x0 = e.clientX; d0 = n; t.setPointerCapture(e.pointerId); t.classList.add('a-tourne'); });
+    t.addEventListener('pointermove', (e) => { if (x0 !== null) voir(d0 + Math.round((e.clientX - x0) / (t.clientWidth / 26))); });
+    ['pointerup', 'pointercancel'].forEach((k) => t.addEventListener(k, () => { x0 = null; }));
+    t.addEventListener('keydown', (e) => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) { e.preventDefault(); t.classList.add('a-tourne'); voir(n + s); } });
+    addEventListener('scroll', () => { if (t.classList.contains('a-tourne') || calme.matches) return; const r = t.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) voir(Math.round((innerHeight - r.top) / 90)); }, { passive: true });
+  });
+
+  // Couleur du mur
+  $$('[data-ambiance]').forEach((a) => {
+    const v = $$('.cadre img', a), b = $$('.teintes button', a), t = $$('[aria-live] p', a);
+    let haut = 1;
+    b.forEach((x, k) => x.addEventListener('click', () => {
+      b.forEach((y, j) => y.setAttribute('aria-pressed', j === k)); t.forEach((y, j) => { y.hidden = j !== k; });
+      v.forEach((y) => { if (y !== v[k]) y.classList.remove('est-vue'); });
+      if (k) { v[k].style.zIndex = ++haut; v[k].classList.add('est-vue'); }
+    }));
+  });
+
+  // Galerie, comparaison
+  $$('[data-galerie]').forEach((g) => $$('.chip', g).forEach((c) => c.addEventListener('click', () => {
+    $$('.chip', g).forEach((x) => x.setAttribute('aria-pressed', x === c));
+    const f = () => $$('[data-espace]', g).forEach((p) => { p.hidden = !!c.dataset.type && p.dataset.espace !== c.dataset.type; p.classList.add('est-la'); });
+    document.startViewTransition && !calme.matches ? document.startViewTransition(f) : f();
+  })));
+  $$('[data-compare]').forEach((c) => $('input', c).addEventListener('input', (e) => c.style.setProperty('--p', e.target.value + '%')));
+
+  // Demande de projet
+  $$('[data-demande]').forEach((f) => {
+    const etapes = $$('fieldset', f), err = $('.erreur', f), retour = $('[data-retour]', f), suite = $('[data-continuer]', f), wa = $('[data-par-whatsapp]', f), envoi = $('[type=submit]', f);
+    let n = 0;
+    const val = (k) => (f.elements[k]?.value || '').trim();
+    const budget = () => { f.elements.budget.value = val('budget_type') === 'montant' ? (val('montant') ? val('montant') + ' FCFA environ' : 'Montant à préciser') : val('budget_type') ? 'À définir ensemble' : ''; };
+    const dire = (m) => { err.textContent = m; err.hidden = !m; };
+    const montrer = (focus) => {
+      etapes.forEach((e, k) => { e.hidden = k !== n; });
+      const fin = n === etapes.length - 1;
+      retour.hidden = !n; suite.hidden = fin; wa.hidden = envoi.hidden = !fin;
+      $('.progres i', f).style.width = (n + 1) * 25 + '%'; $('[data-etape-texte]', f).textContent = `Question ${n + 1} sur 4`;
+      dire(''); if (focus) { const c = $('input', etapes[n]); c && c.focus({ preventScroll: true }); if (f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: 'start' }); }
+    };
+    const manque = () => n === 0 && !val('espace') ? 'Choisissez un espace pour continuer.' : n === 1 && !val('service') ? 'Choisissez un service, ou « Je ne sais pas encore ».' : n === 2 && !val('ville') ? 'Indiquez la ville du projet.' : n === 2 && !val('budget_type') ? 'Choisissez une réponse pour le budget.' : '';
+    const avancer = () => { const m = manque(); if (m) return dire(m); budget(); n++; montrer(true); };
+    suite.addEventListener('click', avancer);
+    retour.addEventListener('click', () => { n--; montrer(true); });
+    f.addEventListener('change', (e) => { if (e.target.name === 'budget_type') $('[data-montant]', f).hidden = e.target.value !== 'montant'; dire(''); });
+    f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && n < 3) { e.preventDefault(); avancer(); } });
+    const message = () => { budget(); return [`Bonjour Maison Harmony${val('prenom') ? ', je suis ' + val('prenom') : ''}.`, `Espace : ${val('espace')}`, `Service : ${val('service')}`, `Ville : ${val('ville')}`, `Budget : ${val('budget')}`, val('projet') && `Projet : ${val('projet')}`].filter(Boolean).join('\n'); };
+    wa.addEventListener('click', () => { const num = document.body.dataset.whatsapp; if (!num) return dire('Le numéro WhatsApp sera ajouté avant la mise en ligne.'); location.href = `https://wa.me/${num}?text=${encodeURIComponent(message())}`; });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); budget(); envoi.disabled = true;
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f) }), j = await r.json();
+        if (j.ok) { f.hidden = true; const m = $('.merci'); m.hidden = false; m.focus(); m.scrollIntoView({ block: 'center' }); } else { dire(j.message); const c = f.elements[j.champ]; c?.focus?.(); }
+      } catch { dire('L’envoi n’a pas fonctionné. Votre texte est conservé : essayez par WhatsApp.'); }
+      envoi.disabled = false;
+    });
+    const p = new URLSearchParams(location.search);
+    const s = p.get('service') && $(`[data-cle="${CSS.escape(p.get('service'))}"]`, f), esp = p.get('espace') && $$('[name=espace]', f).find((x) => x.value === p.get('espace'));
+    if (s) s.checked = true; if (esp) esp.checked = true;
+    montrer(false);
+  });
+
+  // Services extérieurs : seulement après accord
+  const charger = (src) => { const s = document.createElement('script'); s.src = src; s.async = true; document.head.append(s); };
+  const cle = document.body.dataset.smartsupp, boite = $('.accord-chat');
+  const chat = () => { if (!cle) return; window._smartsupp = window._smartsupp || {}; window._smartsupp.key = cle; const f = window.smartsupp = window.smartsupp || function () { f._.push(arguments); }; f._ = f._ || []; charger('https://www.smartsuppchat.com/loader.js?'); };
+  const agenda = (a) => { const u = a.dataset.calendly; if (!u || $('iframe', a)) return; const i = document.createElement('iframe'); i.title = 'Choisir un créneau de conseil'; i.src = u + (u.includes('?') ? '&' : '?') + 'hide_gdpr_banner=1&primary_color=254907&text_color=33240f&embed_type=Inline&embed_domain=' + location.hostname; a.replaceChildren(i); };
+  $$('[data-agenda]').forEach((b) => b.addEventListener('click', () => agenda(b.closest('.agenda'))));
+  const choix = memoire.lire('mh.services');
+  if (choix === 'oui') { chat(); $$('.agenda').forEach(agenda); } else if (!choix && cle) setTimeout(() => { boite.hidden = false; }, 9000);
+  $$('[data-accord]').forEach((b) => b.addEventListener('click', () => { memoire.ecrire('mh.services', b.dataset.accord); boite.hidden = true; if (b.dataset.accord === 'oui') { chat(); $$('.agenda').forEach(agenda); } }));
+})();
