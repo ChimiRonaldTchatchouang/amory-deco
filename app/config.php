@@ -4,8 +4,8 @@ return [
     'url'             => '',      // https://le-domaine.com
     'email'           => '',      // adresse qui reçoit les demandes
     'expediteur'      => '',      // adresse créée sur o2switch, ex. contact@le-domaine.com
-    'telephone'       => '',      // affiché tel quel, ex. +237 6 00 00 00 00
-    'whatsapp'        => '',      // chiffres seulement, avec l'indicatif, ex. 237600000000
+    'telephone'       => '+237 6 59 90 24 74',      // affiché tel quel, ex. +237 6 00 00 00 00
+    'whatsapp'        => '237659902474',      // chiffres seulement, avec l'indicatif, ex. 237600000000
     'adresse'         => '',
     'horaires'        => '',
     'calendly'        => '',      // lien du créneau de conseil, ex. https://calendly.com/compte/conseil

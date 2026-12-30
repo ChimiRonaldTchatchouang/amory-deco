@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Installation sur o2switch, une seule fois par environnement, depuis cPanel > Terminal :
-#   curl -fsSL https://raw.githubusercontent.com/ChimiRonaldTchatchouang/maison-harmony/main/deploy/setup.sh -o ~/setup-mh.sh
-#   DOMAINE=le-domaine.com bash ~/setup-mh.sh              # test : test.le-domaine.com
-#   DOMAINE=le-domaine.com bash ~/setup-mh.sh production   # site public
+#   curl -fsSL https://raw.githubusercontent.com/ChimiRonaldTchatchouang/amory-deco/main/deploy/setup.sh -o ~/setup-mh.sh
+#   DOMAINE=maison-harmony-cindy.com bash ~/setup-mh.sh              # test : test.maison-harmony-cindy.com
+#   DOMAINE=maison-harmony-cindy.com bash ~/setup-mh.sh production   # site public
 # Relançable sans risque. Ne remplace jamais config.local.php ni les demandes reçues.
 set -euo pipefail
 CIBLE=${1:-staging}
 DOMAINE=${DOMAINE:-}
-DEPOT=${DEPOT:-ChimiRonaldTchatchouang/maison-harmony}
+DEPOT=${DEPOT:-ChimiRonaldTchatchouang/amory-deco}
 etape() { printf '\n==> %s\n' "$*"; }
 echec() { printf '\nERREUR : %s\n' "$*" >&2; exit 1; }
 [ -n "$DOMAINE" ] || echec "indique le domaine : DOMAINE=exemple.com bash ~/setup-mh.sh"
