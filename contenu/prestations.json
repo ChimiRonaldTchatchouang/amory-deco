@@ -1,0 +1,62 @@
+[
+  {
+    "icone": "conseil",
+    "titre": "Conseil en décoration",
+    "texte": "Un regard professionnel et ponctuel sur votre espace : couleurs, agencement, mobilier, éclairage, textiles et accessoires.",
+    "resultat": "Vous repartez avec des recommandations adaptées",
+    "id": "conseil",
+    "image": "photos/nuancier.webp",
+    "alt": "Décoratrice comparant des teintes sur un nuancier",
+    "pour": "Pour qui hésite sur une couleur, un meuble ou une disposition."
+  },
+  {
+    "icone": "concept",
+    "titre": "Conception de projet décoratif",
+    "texte": "Un concept personnalisé : planche d’ambiance, palette de couleurs, propositions de matériaux, de mobilier et d’éclairage.",
+    "resultat": "Vous visualisez le projet avant sa réalisation",
+    "id": "conception",
+    "image": "photos/palette.webp",
+    "alt": "Décoratrice tenant des planches de couleurs",
+    "pour": "Pour qui part d’une page blanche."
+  },
+  {
+    "icone": "plan",
+    "titre": "Aménagement et optimisation",
+    "texte": "Étude des volumes, de l’implantation du mobilier, des zones et de la circulation.",
+    "resultat": "Des plans et des visuels, selon le projet",
+    "id": "amenagement",
+    "image": "photos/salon-vert.webp",
+    "alt": "Salon beige devant un mur vert, circulation dégagée",
+    "pour": "Pour les pièces trop petites, trop vides ou mal distribuées."
+  },
+  {
+    "icone": "mat",
+    "titre": "Matériaux, mobilier et équipements",
+    "texte": "Recherche de revêtements, peintures, tissus, rideaux, luminaires, meubles et accessoires.",
+    "resultat": "Des planches avec références et budget",
+    "id": "materiaux",
+    "image": "matiere.jpg",
+    "alt": "Échantillons de tissus, de bois et de couleurs",
+    "pour": "Pour choisir juste, et acheter une seule fois."
+  },
+  {
+    "icone": "relook",
+    "titre": "Relooking d’intérieur",
+    "texte": "Mettre en valeur l’existant sans forcément rénover : réorganiser, harmoniser les couleurs, renouveler quelques pièces.",
+    "resultat": "Une nouvelle ambiance, avec ce que vous gardez",
+    "id": "relooking",
+    "image": "photos/canape-terre.webp",
+    "alt": "Canapé courbe terre cuite et deux affiches abstraites",
+    "pour": "Pour changer d’air sans tout refaire."
+  },
+  {
+    "icone": "suivi",
+    "titre": "Réalisation et suivi",
+    "texte": "Coordination des prestataires dans le périmètre convenu, suivi des choix décoratifs et contrôle de leur conformité.",
+    "resultat": "Une réception des prestations avec vous",
+    "id": "suivi",
+    "image": "photos/salon-bleu.webp",
+    "alt": "Salon terminé, crème et bleu canard",
+    "pour": "Pour ne pas gérer seul les artisans et les livraisons."
+  }
+]

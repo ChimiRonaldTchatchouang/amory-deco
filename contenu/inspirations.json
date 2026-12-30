@@ -1,0 +1,80 @@
+[
+  {
+    "image": "salon-vague.webp",
+    "titre": "La vague lumineuse",
+    "couleur": "Vert",
+    "alt": "Salon vert et crème, séparés par une ligne lumineuse courbe"
+  },
+  {
+    "image": "salon-bordeaux.webp",
+    "titre": "Bordeaux et bouclette",
+    "couleur": "Terre",
+    "alt": "Canapé en velours bordeaux, table en bois et fauteuil blanc"
+  },
+  {
+    "image": "chambre-verte.webp",
+    "titre": "Nuit en forêt",
+    "couleur": "Vert",
+    "alt": "Chambre verte avec une tête de lit en tasseaux de bois"
+  },
+  {
+    "image": "repas-orange.webp",
+    "titre": "Dîner orange",
+    "couleur": "Terre",
+    "alt": "Table noire entourée de chaises orange sur un tapis ondulé"
+  },
+  {
+    "image": "salon-emeraude.webp",
+    "titre": "Émeraude et or",
+    "couleur": "Vert",
+    "alt": "Canapé crème, banquette et rideaux vert émeraude"
+  },
+  {
+    "image": "coin-jaune.webp",
+    "titre": "Le fauteuil soleil",
+    "couleur": "Ocre",
+    "alt": "Fauteuil rond jaune devant un mur anthracite"
+  },
+  {
+    "image": "salon-bleu.webp",
+    "titre": "Bleu canard",
+    "couleur": "Bleu",
+    "alt": "Salon crème avec rideaux, coussins et fauteuil bleu canard"
+  },
+  {
+    "image": "canape-terre.webp",
+    "titre": "La courbe terre cuite",
+    "couleur": "Terre",
+    "alt": "Canapé courbe terre cuite sous deux affiches abstraites"
+  },
+  {
+    "image": "salon-vert.webp",
+    "titre": "Le jardin d’hiver",
+    "couleur": "Vert",
+    "alt": "Canapé beige devant un mur vert, avec miroir rond et palmier"
+  },
+  {
+    "image": "salon-orange.webp",
+    "titre": "Trois canapés",
+    "couleur": "Terre",
+    "alt": "Canapés orange autour d’une table ronde, murs gris"
+  },
+  {
+    "image": "chambre-terre.webp",
+    "titre": "Chambre au soleil",
+    "couleur": "Terre",
+    "alt": "Chambre avec un mur terre cuite et un parquet miel"
+  },
+  {
+    "image": "orchidees.webp",
+    "titre": "Lumière du soir",
+    "couleur": "Ocre",
+    "alt": "Canapé crème sous deux tableaux colorés, orchidées sur la table"
+  },
+  {
+    "image": "vase.webp",
+    "titre": "Le verre et le bois",
+    "couleur": "Ocre",
+    "alt": "Vase en verre vert sur un buffet en bois"
+  }
+]

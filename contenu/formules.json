@@ -1,0 +1,34 @@
+[
+  {
+    "id": "conception",
+    "titre": "Conception seule",
+    "accroche": "Votre projet, votre réalisation.",
+    "texte": "Vous recevez un dossier décoratif et choisissez librement vos artisans.",
+    "points": [
+      "Cahier des charges et concept décoratif",
+      "Plans d’aménagement et d’implantation",
+      "Planches d’ambiance et de tendances",
+      "Planches de couleurs et de matériaux",
+      "Planches de mobilier et d’éclairage",
+      "Sélection de références et recommandations",
+      "Budget prévisionnel et descriptif des choix"
+    ],
+    "bouton": "Choisir la conception"
+  },
+  {
+    "id": "accompagnement",
+    "titre": "Conception et accompagnement complet",
+    "accroche": "De l’idée à la finalisation.",
+    "texte": "Nous restons à vos côtés jusqu’à la mise en place de votre décoration.",
+    "points": [
+      "Conception et validation du projet",
+      "Budget prévisionnel",
+      "Recherche des fournisseurs et sélection des produits",
+      "Accompagnement des achats",
+      "Coordination des artisans selon la mission",
+      "Visites et suivi de l’avancement",
+      "Installation, mise en scène et réception finale"
+    ],
+    "bouton": "Me faire accompagner"
+  }
+]
