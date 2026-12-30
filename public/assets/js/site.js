@@ -76,6 +76,32 @@
     });
   });
 
+  // Cadres « Par où commencer » au doigt : la forme suit le défilement et répond à chaque appui
+  if (matchMedia('(hover: none)').matches) {
+    const cadres = $$('.galet'); let prevu = 0;
+    const viser = () => { prevu = 0; const m = innerHeight / 2; cadres.forEach((c) => { const r = c.getBoundingClientRect(); c.classList.toggle('est-vise', r.height > 0 && r.top < m && r.bottom > m); }); };
+    if (cadres.length) { addEventListener('scroll', () => { prevu = prevu || requestAnimationFrame(viser); }, { passive: true }); viser(); }
+    const lacher = () => cadres.forEach((c) => c.classList.remove('est-touche'));
+    cadres.forEach((c) => { c.addEventListener('pointerdown', () => c.classList.add('est-touche')); ['pointerup', 'pointercancel', 'pointerleave'].forEach((k) => c.addEventListener(k, () => setTimeout(lacher, 160))); });
+    addEventListener('pageshow', lacher);
+  }
+
+  // Six étapes : une carte toutes les 3 secondes, en pause dès qu'on y touche
+  $$('[data-defile]').forEach((d) => {
+    const piste = $('.chemin', d), cartes = $$('li', piste), points = $$('.points i', d), bouton = $('[data-pause]', d);
+    let n = 0, minuterie = 0, visible = false, tenu = false, arret = calme.matches, auto = 0;
+    const marquer = () => { cartes.forEach((c, k) => c.classList.toggle('est-la-carte', k === n)); points.forEach((p, k) => { p.className = k < n ? 'fait' : k === n ? 'en-cours' : ''; }); };
+    const aller = (k) => { n = k % cartes.length; auto = Date.now(); piste.scrollTo({ left: cartes[n].offsetLeft - cartes[0].offsetLeft, behavior: 'smooth' }); marquer(); };
+    const jouer = () => { clearTimeout(minuterie); const marche = visible && !tenu && !arret; d.classList.toggle('en-pause', !marche && visible); bouton.setAttribute('aria-label', arret ? 'Relancer le défilement' : 'Mettre le défilement en pause'); if (marche) minuterie = setTimeout(() => { if (!document.hidden) aller(n + 1); jouer(); }, 3000); };
+    new IntersectionObserver((v) => { visible = v[0].isIntersecting; if (visible) marquer(); jouer(); }, { threshold: .35 }).observe(piste);
+    piste.addEventListener('scroll', () => { if (Date.now() - auto < 1200) return; const x = piste.scrollLeft, k = cartes.reduce((m, c, i) => Math.abs(c.offsetLeft - cartes[0].offsetLeft - x) < Math.abs(cartes[m].offsetLeft - cartes[0].offsetLeft - x) ? i : m, 0); if (k !== n) { n = k; marquer(); } }, { passive: true });
+    const tenir = () => { tenu = true; jouer(); }, rendre = () => { tenu = false; marquer(); jouer(); };
+    piste.addEventListener('pointerdown', tenir); ['pointerup', 'pointercancel'].forEach((k) => addEventListener(k, (e) => { if (tenu && e.pointerType !== 'mouse') rendre(); }));
+    piste.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') tenir(); }); piste.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rendre(); });
+    piste.addEventListener('focus', () => { if (piste.matches(':focus-visible')) tenir(); }); piste.addEventListener('blur', () => { if (tenu) rendre(); });
+    bouton.addEventListener('click', () => { arret = !arret; marquer(); jouer(); });
+  });
+
   // Couleur du mur
   $$('[data-ambiance]').forEach((a) => {
     const v = $$('.cadre img', a), b = $$('.teintes button', a), t = $$('[aria-live] p', a);

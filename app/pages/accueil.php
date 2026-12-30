@@ -81,7 +81,9 @@ $espaces = [['Salon', 'photos/salon-vague.webp', 'Recevoir et se retrouver'], ['
 
 <section class="section">
   <div class="large entete"><h2>Six étapes, <em>sans mauvaise surprise</em></h2><a class="lien" href="/methode">La méthode en détail</a></div>
-  <ol class="chemin" tabindex="0" aria-label="Les six étapes, à faire défiler"><?php foreach ($etapes as $i => $s): ?><li><span class="no"><?= $i + 1 ?></span><h3><?= $s['titre'] ?></h3><p><?= $s['resultat'] ?></p></li><?php endforeach ?></ol>
+  <?php $fonds = ['photos/sourire.webp', 'photos/salon-vert.webp', 'photos/nuancier.webp', 'photos/palette.webp', 'matiere.jpg', 'photos/salon-bleu.webp']; ?>
+  <div data-defile><ol class="chemin" tabindex="0" aria-label="Les six étapes, à faire défiler"><?php foreach ($etapes as $i => $s): ?><li><img class="fond" src="<?= img($fonds[$i]) ?>" alt="" loading="lazy"><img class="sceau" src="<?= img('embleme-couleur.png') ?>" alt="" loading="lazy"><span class="no"><?= $i + 1 ?></span><h3><?= $s['titre'] ?></h3><p><?= $s['texte'] ?></p><p class="obtenu"><?= $s['resultat'] ?></p></li><?php endforeach ?></ol>
+  <div class="large defile"><div class="points" aria-hidden="true"><?php foreach ($etapes as $s): ?><i></i><?php endforeach ?></div><button type="button" class="rond" data-pause aria-label="Mettre le défilement en pause"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div>
 </section>
 
 <section class="section sable vague">
