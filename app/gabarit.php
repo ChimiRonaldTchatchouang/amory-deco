@@ -15,7 +15,10 @@ $actif = $page['parent'] ?? $chemin;
 <meta property="og:description" content="<?= e($page['description']) ?>">
 <meta property="og:image" content="<?= e(rtrim((string) config('url'), '/') . img('apres.jpg')) ?>">
 <meta name="theme-color" content="#FFFDF9">
-<link rel="icon" href="<?= img('icone.png') ?>">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= version('css/site.css') ?>">
 <script>document.documentElement.classList.add('js')</script>
