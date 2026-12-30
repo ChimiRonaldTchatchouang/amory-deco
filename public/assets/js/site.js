@@ -115,7 +115,7 @@
   // Fin commune : WhatsApp s'ouvre avec le message prêt, une copie est gardée sur le site
   const terminer = (f, fini, texte, lien) => {
     const url = versWhatsapp(texte); lien.href = url; $('[data-rouvrir]', fini).href = url;
-    if (f.action.startsWith('http')) fetch(f.action, { method: 'POST', body: new FormData(f), keepalive: true }).catch(() => {});
+    if (f.hasAttribute('action')) fetch(f.action, { method: 'POST', body: new FormData(f), keepalive: true }).catch(() => {});
     setTimeout(() => { f.hidden = true; const m = fini.closest('[data-merci]'); if (m) m.hidden = false; fini.hidden = false; fini.focus({ preventScroll: true }); fini.scrollIntoView({ block: 'center' }); }, 400);
   };
   const bonContact = (c) => /^\S+@\S+\.\S+$/.test(c) || c.replace(/\D/g, '').length >= 8;
@@ -138,6 +138,18 @@
       const [dit, champ] = !v('projet') ? ['Choisissez le sujet de votre question.'] : !jour ? ['Choisissez un jour.'] : !v('moment') ? ['Choisissez un moment de la journée.'] : !v('prenom') ? ['Indiquez votre prénom.', 'prenom'] : !bonContact(v('contact')) ? ['Vérifiez votre téléphone.', 'contact'] : !v('ville') ? ['Indiquez votre ville.', 'ville'] : [''];
       err.textContent = dit; err.hidden = !dit; if (dit) { e.preventDefault(); if (champ) f.elements[champ].focus(); return; }
       terminer(f, $('[data-fini]', f.parentNode), `Bonjour Cindy, je souhaite réserver un conseil en décoration.\n\n*Prénom :* ${v('prenom')}\n*Jour :* ${jour}\n*Moment :* ${v('moment').toLowerCase()}\n*Sujet :* ${v('projet').toLowerCase()}\n*Ville :* ${v('ville')}\n*Téléphone :* ${v('contact')}\n\nPouvez-vous me confirmer l’heure ?`, lien);
+    });
+  });
+
+  // Message libre de la page Contact
+  $$('[data-message]').forEach((f) => {
+    const err = $('.erreur', f), lien = $('[data-envoyer]', f), v = (k) => f.elements[k].value.trim();
+    f.addEventListener('submit', (e) => { e.preventDefault(); lien.click(); });
+    f.addEventListener('input', () => { err.hidden = true; });
+    lien.addEventListener('click', (e) => {
+      const k = !v('prenom') ? 'prenom' : !v('texte') ? 'texte' : '';
+      if (k) { e.preventDefault(); err.textContent = k === 'prenom' ? 'Indiquez votre prénom.' : 'Écrivez votre message.'; err.hidden = false; return f.elements[k].focus(); }
+      terminer(f, $('[data-fini]', f.parentNode), `Bonjour Cindy, je suis ${v('prenom')}.\n\n${v('texte')}`, lien);
     });
   });
 
